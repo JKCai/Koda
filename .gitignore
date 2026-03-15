@@ -1,0 +1,35 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserdata
+*.xcworkspace
+!*.xcodeproj/project.xcworkspace/
+Koda.xcodeproj/
+
+# Secrets
+Secrets.xcconfig
+*.xcconfig
+!project.yml
+
+# Backups (stored in separate private repo)
+backups/
+
+# Claude Code local data
+.claude/
+
+# macOS
+.DS_Store
+*.swp
+
+# Swift Package Manager
+.build/
+Packages/
+
+# CocoaPods (if used)
+Pods/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
