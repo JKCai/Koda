@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Koda — Realistic Koala Logo</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #111; min-height: 100vh; font-family: -apple-system, sans-serif; color: #fff; padding: 60px 40px; }
+  h1 { text-align: center; font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: #444; margin-bottom: 64px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; max-width: 860px; margin: 0 auto 80px; }
+  .card { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .sizes { display: flex; gap: 16px; align-items: flex-end; }
+  .label h2 { font-size: 15px; font-weight: 600; text-align: center; margin-bottom: 5px; }
+  .label p { font-size: 12px; color: #555; text-align: center; line-height: 1.5; }
+  hr { border: none; border-top: 1px solid #1e1e1e; margin: 0 auto 56px; max-width: 860px; }
+  .lockups { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+  .lockup { display: flex; align-items: center; gap: 14px; padding: 22px 34px; border-radius: 18px; }
+  .lockup.dark { background: #1a1a1a; border: 1px solid #2a2a2a; }
+  .lockup.light { background: #f0f0f0; }
+  .wm { font-size: 30px; font-weight: 900; letter-spacing: -1px; color: #fff; }
+  .wm-light { color: #1a1a1a; }
+  .section-title { text-align:center; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#444; margin-bottom:32px; }
+</style>
+</head>
+<body>
+<h1>Koda — Realistic Koala Icon</h1>
+<div class="grid">
+
+<!-- ── CONCEPT 1: Natural daylight ── -->
+<div class="card">
+  <div class="sizes">
+
+  <svg width="190" height="190" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- BG -->
+    <linearGradient id="bg1" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#6BAF78"/>
+      <stop offset="100%" stop-color="#2D6A3F"/>
+    </linearGradient>
+    <!-- Head base -->
+    <radialGradient id="head1" cx="40%" cy="30%" r="65%">
+      <stop offset="0%"   stop-color="#D6D0C8"/>
+      <stop offset="45%"  stop-color="#B8B2A8"/>
+      <stop offset="100%" stop-color="#7A7570"/>
+    </radialGradient>
+    <!-- Ear outer -->
+    <radialGradient id="earOuter" cx="50%" cy="40%" r="60%">
+      <stop offset="0%"   stop-color="#C8C4BC"/>
+      <stop offset="100%" stop-color="#7A7570"/>
+    </radialGradient>
+    <!-- Ear inner tuft (creamy white) -->
+    <radialGradient id="earInner" cx="50%" cy="45%" r="55%">
+      <stop offset="0%"   stop-color="#F8F2EC"/>
+      <stop offset="70%"  stop-color="#E8E0D4"/>
+      <stop offset="100%" stop-color="#C8C0B4"/>
+    </radialGradient>
+    <!-- Nose -->
+    <radialGradient id="nose1" cx="35%" cy="30%" r="70%">
+      <stop offset="0%"   stop-color="#3C2018"/>
+      <stop offset="60%"  stop-color="#1E0E08"/>
+      <stop offset="100%" stop-color="#0E0604"/>
+    </radialGradient>
+    <!-- Eye iris -->
+    <radialGradient id="eye1" cx="35%" cy="35%" r="70%">
+      <stop offset="0%"   stop-color="#8B5E2A"/>
+      <stop offset="50%"  stop-color="#4A2E0C"/>
+      <stop offset="100%" stop-color="#1A0A00"/>
+    </radialGradient>
+    <!-- Forehead lighter zone -->
+    <radialGradient id="face1" cx="50%" cy="35%" r="60%">
+      <stop offset="0%"   stop-color="#E0DAD0" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E0DAD0" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Chin/muzzle area lighter -->
+    <radialGradient id="muzzle1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#D8D2C8"/>
+      <stop offset="100%" stop-color="#C0BAB0" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Filter for soft fur edges -->
+    <filter id="furEdge" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <filter id="eyeGlow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <clipPath id="iconClip1"><rect width="400" height="400" rx="88"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#iconClip1)">
+  <!-- Background -->
+  <rect width="400" height="400" fill="url(#bg1)"/>
+  <!-- BG bokeh -->
+  <circle cx="60"  cy="60"  r="70" fill="white" opacity="0.04" filter="url(#softBlur)"/>
+  <circle cx="340" cy="340" r="90" fill="white" opacity="0.04" filter="url(#softBlur)"/>
+  <circle cx="350" cy="60"  r="50" fill="white" opacity="0.05" filter="url(#softBlur)"/>
+
+  <!-- ── LEFT EAR ── -->
+  <!-- Outer fluffy mass -->
+  <ellipse cx="108" cy="115" rx="80" ry="78" fill="url(#earOuter)" filter="url(#furEdge)"/>
+  <!-- Fur texture layers -->
+  <ellipse cx="95"  cy="100" rx="65" ry="62" fill="#C0BCB4" opacity="0.5" filter="url(#furEdge)"/>
+  <ellipse cx="105" cy="110" rx="50" ry="48" fill="#D0CCC4" opacity="0.4" filter="url(#furEdge)"/>
+  <!-- Inner cream tuft -->
+  <ellipse cx="112" cy="118" rx="44" ry="42" fill="url(#earInner)" filter="url(#furEdge)"/>
+  <ellipse cx="114" cy="116" rx="30" ry="28" fill="#F8F4EE" opacity="0.8" filter="url(#furEdge)"/>
+  <!-- Ear highlight -->
+  <ellipse cx="100" cy="100" rx="18" ry="16" fill="white" opacity="0.12" filter="url(#softBlur)"/>
+
+  <!-- ── RIGHT EAR ── -->
+  <ellipse cx="292" cy="115" rx="80" ry="78" fill="url(#earOuter)" filter="url(#furEdge)"/>
+  <ellipse cx="305" cy="100" rx="65" ry="62" fill="#C0BCB4" opacity="0.5" filter="url(#furEdge)"/>
+  <ellipse cx="295" cy="110" rx="50" ry="48" fill="#D0CCC4" opacity="0.4" filter="url(#furEdge)"/>
+  <ellipse cx="288" cy="118" rx="44" ry="42" fill="url(#earInner)" filter="url(#furEdge)"/>
+  <ellipse cx="286" cy="116" rx="30" ry="28" fill="#F8F4EE" opacity="0.8" filter="url(#furEdge)"/>
+  <ellipse cx="300" cy="100" rx="18" ry="16" fill="white" opacity="0.12" filter="url(#softBlur)"/>
+
+  <!-- ── HEAD ── -->
+  <ellipse cx="200" cy="240" rx="138" ry="145" fill="url(#head1)" filter="url(#furEdge)"/>
+  <!-- Secondary fur layer for depth -->
+  <ellipse cx="195" cy="230" rx="125" ry="130" fill="#C8C2B8" opacity="0.3" filter="url(#furEdge)"/>
+  <!-- Lighter face centre -->
+  <ellipse cx="200" cy="210" rx="105" ry="100" fill="url(#face1)"/>
+  <!-- Muzzle / lighter chin area -->
+  <ellipse cx="200" cy="280" rx="72" ry="56" fill="url(#muzzle1)"/>
+
+  <!-- ── BROW / Dark eye surround ── -->
+  <!-- Left eye dark fur patch -->
+  <ellipse cx="152" cy="215" rx="32" ry="28" fill="#7A7268" opacity="0.55" filter="url(#softBlur)"/>
+  <!-- Right eye dark fur patch -->
+  <ellipse cx="248" cy="215" rx="32" ry="28" fill="#7A7268" opacity="0.55" filter="url(#softBlur)"/>
+
+  <!-- ── EYES ── -->
+  <!-- Left eye -->
+  <ellipse cx="152" cy="214" rx="18" ry="17" fill="#0E0806"/>
+  <ellipse cx="152" cy="214" rx="14" ry="13" fill="url(#eye1)"/>
+  <ellipse cx="152" cy="214" rx="9"  ry="9"  fill="#0E0806"/>
+  <!-- Catchlight -->
+  <ellipse cx="157" cy="208" rx="4.5" ry="4" fill="white" opacity="0.85"/>
+  <ellipse cx="147" cy="218" rx="2"   ry="1.8" fill="white" opacity="0.35"/>
+  <!-- Wet eye rim -->
+  <ellipse cx="152" cy="214" rx="18" ry="17" fill="none" stroke="#5A4020" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Right eye -->
+  <ellipse cx="248" cy="214" rx="18" ry="17" fill="#0E0806"/>
+  <ellipse cx="248" cy="214" rx="14" ry="13" fill="url(#eye1)"/>
+  <ellipse cx="248" cy="214" rx="9"  ry="9"  fill="#0E0806"/>
+  <ellipse cx="253" cy="208" rx="4.5" ry="4" fill="white" opacity="0.85"/>
+  <ellipse cx="243" cy="218" rx="2"   ry="1.8" fill="white" opacity="0.35"/>
+  <ellipse cx="248" cy="214" rx="18" ry="17" fill="none" stroke="#5A4020" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- ── NOSE ── -->
+  <!-- Nose base shape – koala nose is wide and shield-like -->
+  <path d="M168 262 Q175 248 200 246 Q225 248 232 262 Q230 284 216 290 Q200 296 184 290 Q170 284 168 262 Z" fill="url(#nose1)"/>
+  <!-- Nose bridge ridge -->
+  <ellipse cx="200" cy="255" rx="14" ry="6" fill="#2A1008" opacity="0.6"/>
+  <!-- Nose wet highlight left -->
+  <ellipse cx="183" cy="268" rx="7" ry="5.5" fill="white" opacity="0.18"/>
+  <!-- Nose wet highlight right -->
+  <ellipse cx="217" cy="268" rx="7" ry="5.5" fill="white" opacity="0.18"/>
+  <!-- Central nose gloss -->
+  <ellipse cx="200" cy="260" rx="10" ry="7" fill="white" opacity="0.1"/>
+  <!-- Nose nostrils indent -->
+  <ellipse cx="187" cy="276" rx="8" ry="6" fill="#0A0402" opacity="0.7"/>
+  <ellipse cx="213" cy="276" rx="8" ry="6" fill="#0A0402" opacity="0.7"/>
+
+  <!-- ── MOUTH ── -->
+  <path d="M192 294 Q200 300 208 294" stroke="#5A4030" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- ── OVERALL SHADING ── -->
+  <!-- Shadow on right side -->
+  <ellipse cx="310" cy="260" rx="80" ry="120" fill="#1A1610" opacity="0.18" filter="url(#softBlur)"/>
+  <!-- Top lighting highlight -->
+  <ellipse cx="165" cy="170" rx="55" ry="45" fill="white" opacity="0.07" filter="url(#softBlur)"/>
+  </g>
+  </svg>
+
+  <!-- Small icon -->
+  <svg width="68" height="68" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg1s" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#6BAF78"/><stop offset="100%" stop-color="#2D6A3F"/>
+    </linearGradient>
+    <radialGradient id="h1s" cx="40%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#D6D0C8"/><stop offset="100%" stop-color="#7A7570"/>
+    </radialGradient>
+    <radialGradient id="eo1s" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#C8C4BC"/><stop offset="100%" stop-color="#7A7570"/>
+    </radialGradient>
+    <radialGradient id="nose1s" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#3C2018"/><stop offset="100%" stop-color="#0E0604"/>
+    </radialGradient>
+    <radialGradient id="ey1s" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#8B5E2A"/><stop offset="100%" stop-color="#1A0A00"/>
+    </radialGradient>
+    <clipPath id="ic1s"><rect width="400" height="400" rx="88"/></clipPath>
+  </defs>
+  <g clip-path="url(#ic1s)">
+  <rect width="400" height="400" fill="url(#bg1s)"/>
+  <ellipse cx="108" cy="115" rx="78" ry="76" fill="url(#eo1s)"/>
+  <ellipse cx="112" cy="118" rx="44" ry="42" fill="#F8F4EE"/>
+  <ellipse cx="292" cy="115" rx="78" ry="76" fill="url(#eo1s)"/>
+  <ellipse cx="288" cy="118" rx="44" ry="42" fill="#F8F4EE"/>
+  <ellipse cx="200" cy="240" rx="138" ry="145" fill="url(#h1s)"/>
+  <ellipse cx="200" cy="210" rx="105" ry="100" fill="#D8D2C8" opacity="0.4"/>
+  <ellipse cx="152" cy="215" rx="30" ry="26" fill="#7A7268" opacity="0.5"/>
+  <ellipse cx="248" cy="215" rx="30" ry="26" fill="#7A7268" opacity="0.5"/>
+  <ellipse cx="152" cy="214" rx="14" ry="13" fill="url(#ey1s)"/>
+  <ellipse cx="152" cy="214" rx="9" ry="9" fill="#0E0806"/>
+  <ellipse cx="157" cy="208" rx="4.5" ry="4" fill="white" opacity="0.85"/>
+  <ellipse cx="248" cy="214" rx="14" ry="13" fill="url(#ey1s)"/>
+  <ellipse cx="248" cy="214" rx="9" ry="9" fill="#0E0806"/>
+  <ellipse cx="253" cy="208" rx="4.5" ry="4" fill="white" opacity="0.85"/>
+  <path d="M168 262 Q175 248 200 246 Q225 248 232 262 Q230 284 216 290 Q200 296 184 290 Q170 284 168 262 Z" fill="url(#nose1s)"/>
+  <ellipse cx="187" cy="276" rx="8" ry="6" fill="#0A0402" opacity="0.7"/>
+  <ellipse cx="213" cy="276" rx="8" ry="6" fill="#0A0402" opacity="0.7"/>
+  </g>
+  </svg>
+
+  </div>
+  <div class="label"><h2>Eucalyptus</h2><p>Natural green. Warm amber eyes, realistic fur shading.</p></div>
+</div>
+
+<!-- ── CONCEPT 2: Twilight blue ── -->
+<div class="card">
+  <div class="sizes">
+
+  <svg width="190" height="190" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A3A5C"/>
+      <stop offset="100%" stop-color="#0A1628"/>
+    </linearGradient>
+    <radialGradient id="head2" cx="40%" cy="30%" r="65%">
+      <stop offset="0%"   stop-color="#D0CCC4"/>
+      <stop offset="50%"  stop-color="#A8A49C"/>
+      <stop offset="100%" stop-color="#68645E"/>
+    </radialGradient>
+    <radialGradient id="earO2" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#C4C0B8"/><stop offset="100%" stop-color="#6C6860"/>
+    </radialGradient>
+    <radialGradient id="nose2" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2E1610"/><stop offset="100%" stop-color="#080402"/>
+    </radialGradient>
+    <radialGradient id="eye2" cx="35%" cy="35%" r="70%">
+      <stop offset="0%"   stop-color="#6090C8"/>
+      <stop offset="50%"  stop-color="#1A4080"/>
+      <stop offset="100%" stop-color="#08101E"/>
+    </radialGradient>
+    <filter id="furEdge2" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="12" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="sb2"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <clipPath id="ic2"><rect width="400" height="400" rx="88"/></clipPath>
+  </defs>
+  <g clip-path="url(#ic2)">
+  <rect width="400" height="400" fill="url(#bg2)"/>
+  <!-- Stars -->
+  <circle cx="50"  cy="45"  r="1.8" fill="white" opacity="0.7"/>
+  <circle cx="340" cy="55"  r="1.4" fill="white" opacity="0.6"/>
+  <circle cx="370" cy="130" r="1.2" fill="white" opacity="0.5"/>
+  <circle cx="30"  cy="200" r="1.5" fill="white" opacity="0.4"/>
+  <circle cx="365" cy="320" r="1"   fill="white" opacity="0.4"/>
+  <!-- Moon -->
+  <circle cx="345" cy="48" r="22" fill="#FFF8E8" opacity="0.85" filter="url(#sb2)"/>
+  <circle cx="345" cy="48" r="20" fill="#FFF8E8" opacity="0.9"/>
+  <circle cx="354" cy="42" r="17" fill="#0A1628"/>
+
+  <!-- Ears -->
+  <ellipse cx="108" cy="115" rx="78" ry="76" fill="url(#earO2)" filter="url(#furEdge2)"/>
+  <ellipse cx="105" cy="112" rx="60" ry="58" fill="#B8B4AC" opacity="0.4" filter="url(#furEdge2)"/>
+  <ellipse cx="112" cy="118" rx="42" ry="40" fill="#F4F0EA" filter="url(#furEdge2)"/>
+  <ellipse cx="113" cy="116" rx="28" ry="26" fill="#FAF7F2" opacity="0.85" filter="url(#furEdge2)"/>
+  <ellipse cx="292" cy="115" rx="78" ry="76" fill="url(#earO2)" filter="url(#furEdge2)"/>
+  <ellipse cx="295" cy="112" rx="60" ry="58" fill="#B8B4AC" opacity="0.4" filter="url(#furEdge2)"/>
+  <ellipse cx="288" cy="118" rx="42" ry="40" fill="#F4F0EA" filter="url(#furEdge2)"/>
+  <ellipse cx="287" cy="116" rx="28" ry="26" fill="#FAF7F2" opacity="0.85" filter="url(#furEdge2)"/>
+
+  <!-- Head -->
+  <ellipse cx="200" cy="240" rx="138" ry="145" fill="url(#head2)" filter="url(#furEdge2)"/>
+  <ellipse cx="194" cy="228" rx="122" ry="128" fill="#C4C0B8" opacity="0.28" filter="url(#furEdge2)"/>
+  <ellipse cx="200" cy="208" rx="102" ry="98" fill="#D4D0C8" opacity="0.35"/>
+  <ellipse cx="200" cy="282" rx="70" ry="54" fill="#CCC8C0" opacity="0.4"/>
+
+  <!-- Eye patches -->
+  <ellipse cx="152" cy="215" rx="31" ry="27" fill="#6A6660" opacity="0.5" filter="url(#sb2)"/>
+  <ellipse cx="248" cy="215" rx="31" ry="27" fill="#6A6660" opacity="0.5" filter="url(#sb2)"/>
+
+  <!-- Eyes — blue night -->
+  <ellipse cx="152" cy="214" rx="18" ry="17" fill="#060810"/>
+  <ellipse cx="152" cy="214" rx="14" ry="13" fill="url(#eye2)"/>
+  <ellipse cx="152" cy="214" rx="8.5" ry="8.5" fill="#060810"/>
+  <ellipse cx="157" cy="208" rx="4.5" ry="4" fill="white" opacity="0.9"/>
+  <ellipse cx="147" cy="218" rx="2" ry="1.8" fill="white" opacity="0.3"/>
+  <!-- Subtle eye glow -->
+  <ellipse cx="152" cy="214" rx="20" ry="19" fill="none" stroke="#4080C0" stroke-width="1.5" opacity="0.25"/>
+
+  <ellipse cx="248" cy="214" rx="18" ry="17" fill="#060810"/>
+  <ellipse cx="248" cy="214" rx="14" ry="13" fill="url(#eye2)"/>
+  <ellipse cx="248" cy="214" rx="8.5" ry="8.5" fill="#060810"/>
+  <ellipse cx="253" cy="208" rx="4.5" ry="4" fill="white" opacity="0.9"/>
+  <ellipse cx="243" cy="218" rx="2" ry="1.8" fill="white" opacity="0.3"/>
+  <ellipse cx="248" cy="214" rx="20" ry="19" fill="none" stroke="#4080C0" stroke-width="1.5" opacity="0.25"/>
+
+  <!-- Nose -->
+  <path d="M168 262 Q175 248 200 246 Q225 248 232 262 Q230 284 216 290 Q200 296 184 290 Q170 284 168 262 Z" fill="url(#nose2)"/>
+  <ellipse cx="200" cy="255" rx="13" ry="5" fill="#1A0808" opacity="0.6"/>
+  <ellipse cx="183" cy="268" rx="7" ry="5.5" fill="white" opacity="0.14"/>
+  <ellipse cx="217" cy="268" rx="7" ry="5.5" fill="white" opacity="0.14"/>
+  <ellipse cx="187" cy="276" rx="8" ry="6" fill="#040202" opacity="0.8"/>
+  <ellipse cx="213" cy="276" rx="8" ry="6" fill="#040202" opacity="0.8"/>
+
+  <path d="M192 294 Q200 300 208 294" stroke="#4A3828" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <ellipse cx="310" cy="260" rx="80" ry="120" fill="#060810" opacity="0.22" filter="url(#sb2)"/>
+  <ellipse cx="158" cy="168" rx="52" ry="42" fill="white" opacity="0.06" filter="url(#sb2)"/>
+  </g>
+  </svg>
+
+  <svg width="68" height="68" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2s" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A3A5C"/><stop offset="100%" stop-color="#0A1628"/>
+    </linearGradient>
+    <radialGradient id="h2s" cx="40%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#D0CCC4"/><stop offset="100%" stop-color="#68645E"/>
+    </radialGradient>
+    <radialGradient id="ey2s" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#6090C8"/><stop offset="100%" stop-color="#08101E"/>
+    </radialGradient>
+    <radialGradient id="nose2s" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2E1610"/><stop offset="100%" stop-color="#080402"/>
+    </radialGradient>
+    <clipPath id="ic2s"><rect width="400" height="400" rx="88"/></clipPath>
+  </defs>
+  <g clip-path="url(#ic2s)">
+  <rect width="400" height="400" fill="url(#bg2s)"/>
+  <ellipse cx="108" cy="115" rx="78" ry="76" fill="#9A9690"/>
+  <ellipse cx="112" cy="118" rx="42" ry="40" fill="#F4F0EA"/>
+  <ellipse cx="292" cy="115" rx="78" ry="76" fill="#9A9690"/>
+  <ellipse cx="288" cy="118" rx="42" ry="40" fill="#F4F0EA"/>
+  <ellipse cx="200" cy="240" rx="138" ry="145" fill="url(#h2s)"/>
+  <ellipse cx="200" cy="208" rx="102" ry="98" fill="#D4D0C8" opacity="0.35"/>
+  <ellipse cx="152" cy="215" rx="30" ry="26" fill="#6A6660" opacity="0.5"/>
+  <ellipse cx="248" cy="215" rx="30" ry="26" fill="#6A6660" opacity="0.5"/>
+  <ellipse cx="152" cy="214" rx="14" ry="13" fill="url(#ey2s)"/>
+  <ellipse cx="152" cy="214" rx="8.5" ry="8.5" fill="#060810"/>
+  <ellipse cx="157" cy="208" rx="4.5" ry="4" fill="white" opacity="0.9"/>
+  <ellipse cx="248" cy="214" rx="14" ry="13" fill="url(#ey2s)"/>
+  <ellipse cx="248" cy="214" rx="8.5" ry="8.5" fill="#060810"/>
+  <ellipse cx="253" cy="208" rx="4.5" ry="4" fill="white" opacity="0.9"/>
+  <path d="M168 262 Q175 248 200 246 Q225 248 232 262 Q230 284 216 290 Q200 296 184 290 Q170 284 168 262 Z" fill="url(#nose2s)"/>
+  <ellipse cx="187" cy="276" rx="8" ry="6" fill="#040202" opacity="0.8"/>
+  <ellipse cx="213" cy="276" rx="8" ry="6" fill="#040202" opacity="0.8"/>
+  </g>
+  </svg>
+
+  </div>
+  <div class="label"><h2>Twilight Blue</h2><p>Night sky, blue eyes, silver moonlight fur. Mysterious & premium.</p></div>
+</div>
+
+<!-- ── CONCEPT 3: Warm sunset ── -->
+<div class="card">
+  <div class="sizes">
+
+  <svg width="190" height="190" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8884A"/>
+      <stop offset="100%" stop-color="#9C3420"/>
+    </linearGradient>
+    <radialGradient id="head3" cx="40%" cy="30%" r="65%">
+      <stop offset="0%"   stop-color="#DDD8D0"/>
+      <stop offset="50%"  stop-color="#B8B2A8"/>
+      <stop offset="100%" stop-color="#787068"/>
+    </radialGradient>
+    <radialGradient id="earO3" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#C8C4BC"/><stop offset="100%" stop-color="#787068"/>
+    </radialGradient>
+    <radialGradient id="nose3" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#3C2018"/><stop offset="100%" stop-color="#0E0604"/>
+    </radialGradient>
+    <radialGradient id="eye3" cx="35%" cy="35%" r="70%">
+      <stop offset="0%"   stop-color="#C08030"/>
+      <stop offset="50%"  stop-color="#7A4810"/>
+      <stop offset="100%" stop-color="#1A0800"/>
+    </radialGradient>
+    <filter id="fe3" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="sb3"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <clipPath id="ic3"><rect width="400" height="400" rx="88"/></clipPath>
+  </defs>
+  <g clip-path="url(#ic3)">
+  <rect width="400" height="400" fill="url(#bg3)"/>
+  <!-- Sun glow -->
+  <circle cx="200" cy="420" r="180" fill="#FFD080" opacity="0.12" filter="url(#sb3)"/>
+  <circle cx="200" cy="380" r="100" fill="#FFA040" opacity="0.1" filter="url(#sb3)"/>
+
+  <!-- Ears -->
+  <ellipse cx="108" cy="115" rx="78" ry="76" fill="url(#earO3)" filter="url(#fe3)"/>
+  <ellipse cx="105" cy="110" rx="60" ry="58" fill="#C8C4BC" opacity="0.45" filter="url(#fe3)"/>
+  <ellipse cx="112" cy="118" rx="42" ry="40" fill="#F6F2EC" filter="url(#fe3)"/>
+  <ellipse cx="113" cy="116" rx="28" ry="26" fill="#FEFAF5" opacity="0.85" filter="url(#fe3)"/>
+  <ellipse cx="292" cy="115" rx="78" ry="76" fill="url(#earO3)" filter="url(#fe3)"/>
+  <ellipse cx="295" cy="110" rx="60" ry="58" fill="#C8C4BC" opacity="0.45" filter="url(#fe3)"/>
+  <ellipse cx="288" cy="118" rx="42" ry="40" fill="#F6F2EC" filter="url(#fe3)"/>
+  <ellipse cx="287" cy="116" rx="28" ry="26" fill="#FEFAF5" opacity="0.85" filter="url(#fe3)"/>
+
+  <!-- Head -->
+  <ellipse cx="200" cy="240" rx="138" ry="145" fill="url(#head3)" filter="url(#fe3)"/>
+  <ellipse cx="194" cy="226" rx="122" ry="128" fill="#C8C4BC" opacity="0.28" filter="url(#fe3)"/>
+  <ellipse cx="200" cy="206" rx="105" ry="100" fill="#DAD6CE" opacity="0.38"/>
+  <ellipse cx="200" cy="282" rx="72" ry="55" fill="#CEC8C0" opacity="0.42"/>
+
+  <!-- Eye patches -->
+  <ellipse cx="152" cy="215" rx="31" ry="27" fill="#747068" opacity="0.55" filter="url(#sb3)"/>
+  <ellipse cx="248" cy="215" rx="31" ry="27" fill="#747068" opacity="0.55" filter="url(#sb3)"/>
+
+  <!-- Eyes — warm amber/gold -->
+  <ellipse cx="152" cy="214" rx="18" ry="17" fill="#0C0804"/>
+  <ellipse cx="152" cy="214" rx="14" ry="13" fill="url(#eye3)"/>
+  <ellipse cx="152" cy="214" rx="9" ry="9" fill="#0C0804"/>
+  <ellipse cx="157" cy="208" rx="4.5" ry="4" fill="white" opacity="0.88"/>
+  <ellipse cx="147" cy="218" rx="2" ry="1.8" fill="white" opacity="0.32"/>
+
+  <ellipse cx="248" cy="214" rx="18" ry="17" fill="#0C0804"/>
+  <ellipse cx="248" cy="214" rx="14" ry="13" fill="url(#eye3)"/>
+  <ellipse cx="248" cy="214" rx="9" ry="9" fill="#0C0804"/>
+  <ellipse cx="253" cy="208" rx="4.5" ry="4" fill="white" opacity="0.88"/>
+  <ellipse cx="243" cy="218" rx="2" ry="1.8" fill="white" opacity="0.32"/>
+
+  <!-- Nose -->
+  <path d="M168 262 Q175 248 200 246 Q225 248 232 262 Q230 284 216 290 Q200 296 184 290 Q170 284 168 262 Z" fill="url(#nose3)"/>
+  <ellipse cx="200" cy="255" rx="13" ry="5" fill="#180A04" opacity="0.65"/>
+  <ellipse cx="183" cy="268" rx="7" ry="5.5" fill="white" opacity="0.18"/>
+  <ellipse cx="217" cy="268" rx="7" ry="5.5" fill="white" opacity="0.18"/>
+  <ellipse cx="187" cy="276" rx="8" ry="6" fill="#060202" opacity="0.8"/>
+  <ellipse cx="213" cy="276" rx="8" ry="6" fill="#060202" opacity="0.8"/>
+
+  <path d="M192 294 Q200 300 208 294" stroke="#5A3820" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <ellipse cx="312" cy="262" rx="78" ry="118" fill="#180A04" opacity="0.2" filter="url(#sb3)"/>
+  <ellipse cx="158" cy="168" rx="52" ry="42" fill="white" opacity="0.07" filter="url(#sb3)"/>
+  </g>
+  </svg>
+
+  <svg width="68" height="68" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3s" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8884A"/><stop offset="100%" stop-color="#9C3420"/>
+    </linearGradient>
+    <radialGradient id="h3s" cx="40%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#DDD8D0"/><stop offset="100%" stop-color="#787068"/>
+    </radialGradient>
+    <radialGradient id="ey3s" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#C08030"/><stop offset="100%" stop-color="#1A0800"/>
+    </radialGradient>
+    <radialGradient id="nose3s" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#3C2018"/><stop offset="100%" stop-color="#0E0604"/>
+    </radialGradient>
+    <clipPath id="ic3s"><rect width="400" height="400" rx="88"/></clipPath>
+  </defs>
+  <g clip-path="url(#ic3s)">
+  <rect width="400" height="400" fill="url(#bg3s)"/>
+  <ellipse cx="108" cy="115" rx="78" ry="76" fill="#9E9A92"/>
+  <ellipse cx="112" cy="118" rx="42" ry="40" fill="#F6F2EC"/>
+  <ellipse cx="292" cy="115" rx="78" ry="76" fill="#9E9A92"/>
+  <ellipse cx="288" cy="118" rx="42" ry="40" fill="#F6F2EC"/>
+  <ellipse cx="200" cy="240" rx="138" ry="145" fill="url(#h3s)"/>
+  <ellipse cx="200" cy="206" rx="105" ry="100" fill="#DAD6CE" opacity="0.38"/>
+  <ellipse cx="152" cy="215" rx="30" ry="26" fill="#747068" opacity="0.55"/>
+  <ellipse cx="248" cy="215" rx="30" ry="26" fill="#747068" opacity="0.55"/>
+  <ellipse cx="152" cy="214" rx="14" ry="13" fill="url(#ey3s)"/>
+  <ellipse cx="152" cy="214" rx="9" ry="9" fill="#0C0804"/>
+  <ellipse cx="157" cy="208" rx="4.5" ry="4" fill="white" opacity="0.88"/>
+  <ellipse cx="248" cy="214" rx="14" ry="13" fill="url(#ey3s)"/>
+  <ellipse cx="248" cy="214" rx="9" ry="9" fill="#0C0804"/>
+  <ellipse cx="253" cy="208" rx="4.5" ry="4" fill="white" opacity="0.88"/>
+  <path d="M168 262 Q175 248 200 246 Q225 248 232 262 Q230 284 216 290 Q200 296 184 290 Q170 284 168 262 Z" fill="url(#nose3s)"/>
+  <ellipse cx="187" cy="276" rx="8" ry="6" fill="#060202" opacity="0.8"/>
+  <ellipse cx="213" cy="276" rx="8" ry="6" fill="#060202" opacity="0.8"/>
+  </g>
+  </svg>
+
+  </div>
+  <div class="label"><h2>Sunset Orange</h2><p>Warm glow, golden eyes. Bold contrast on any home screen.</p></div>
+</div>
+
+</div><!-- /grid -->
+
+<hr/>
+<p class="section-title">Horizontal Lockup — Concept 1</p>
+<div class="lockups">
+  <div class="lockup dark">
+    <svg width="52" height="52" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bglk" x1="20%" y1="0%" x2="80%" y2="100%">
+        <stop offset="0%" stop-color="#6BAF78"/><stop offset="100%" stop-color="#2D6A3F"/>
+      </linearGradient>
+      <radialGradient id="hlk" cx="40%" cy="30%" r="65%">
+        <stop offset="0%" stop-color="#D6D0C8"/><stop offset="100%" stop-color="#7A7570"/>
+      </radialGradient>
+      <radialGradient id="eylk" cx="35%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#8B5E2A"/><stop offset="100%" stop-color="#1A0A00"/>
+      </radialGradient>
+      <radialGradient id="nslk" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#3C2018"/><stop offset="100%" stop-color="#0E0604"/>
+      </radialGradient>
+      <clipPath id="lkc"><rect width="400" height="400" rx="88"/></clipPath>
+    </defs>
+    <g clip-path="url(#lkc)">
+    <rect width="400" height="400" fill="url(#bglk)"/>
+    <ellipse cx="108" cy="115" rx="78" ry="76" fill="#9E9A92"/>
+    <ellipse cx="112" cy="118" rx="42" ry="40" fill="#F8F4EE"/>
+    <ellipse cx="292" cy="115" rx="78" ry="76" fill="#9E9A92"/>
+    <ellipse cx="288" cy="118" rx="42" ry="40" fill="#F8F4EE"/>
+    <ellipse cx="200" cy="240" rx="138" ry="145" fill="url(#hlk)"/>
+    <ellipse cx="200" cy="208" rx="102" ry="98" fill="#D4D0C8" opacity="0.35"/>
+    <ellipse cx="152" cy="215" rx="30" ry="26" fill="#7A7268" opacity="0.5"/>
+    <ellipse cx="248" cy="215" rx="30" ry="26" fill="#7A7268" opacity="0.5"/>
+    <ellipse cx="152" cy="214" rx="14" ry="13" fill="url(#eylk)"/>
+    <ellipse cx="152" cy="214" rx="9" ry="9" fill="#0E0806"/>
+    <ellipse cx="157" cy="208" rx="4.5" ry="4" fill="white" opacity="0.85"/>
+    <ellipse cx="248" cy="214" rx="14" ry="13" fill="url(#eylk)"/>
+    <ellipse cx="248" cy="214" rx="9" ry="9" fill="#0E0806"/>
+    <ellipse cx="253" cy="208" rx="4.5" ry="4" fill="white" opacity="0.85"/>
+    <path d="M168 262 Q175 248 200 246 Q225 248 232 262 Q230 284 216 290 Q200 296 184 290 Q170 284 168 262 Z" fill="url(#nslk)"/>
+    <ellipse cx="187" cy="276" rx="8" ry="6" fill="#0A0402" opacity="0.75"/>
+    <ellipse cx="213" cy="276" rx="8" ry="6" fill="#0A0402" opacity="0.75"/>
+    </g>
+    </svg>
+    <div class="wm">koda</div>
+  </div>
+
+  <div class="lockup light">
+    <svg width="52" height="52" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bglk2" x1="20%" y1="0%" x2="80%" y2="100%">
+        <stop offset="0%" stop-color="#6BAF78"/><stop offset="100%" stop-color="#2D6A3F"/>
+      </linearGradient>
+      <radialGradient id="hlk2" cx="40%" cy="30%" r="65%">
+        <stop offset="0%" stop-color="#D6D0C8"/><stop offset="100%" stop-color="#7A7570"/>
+      </radialGradient>
+      <radialGradient id="eylk2" cx="35%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#8B5E2A"/><stop offset="100%" stop-color="#1A0A00"/>
+      </radialGradient>
+      <radialGradient id="nslk2" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#3C2018"/><stop offset="100%" stop-color="#0E0604"/>
+      </radialGradient>
+      <clipPath id="lkc2"><rect width="400" height="400" rx="88"/></clipPath>
+    </defs>
+    <g clip-path="url(#lkc2)">
+    <rect width="400" height="400" fill="url(#bglk2)"/>
+    <ellipse cx="108" cy="115" rx="78" ry="76" fill="#9E9A92"/>
+    <ellipse cx="112" cy="118" rx="42" ry="40" fill="#F8F4EE"/>
+    <ellipse cx="292" cy="115" rx="78" ry="76" fill="#9E9A92"/>
+    <ellipse cx="288" cy="118" rx="42" ry="40" fill="#F8F4EE"/>
+    <ellipse cx="200" cy="240" rx="138" ry="145" fill="url(#hlk2)"/>
+    <ellipse cx="200" cy="208" rx="102" ry="98" fill="#D4D0C8" opacity="0.35"/>
+    <ellipse cx="152" cy="215" rx="30" ry="26" fill="#7A7268" opacity="0.5"/>
+    <ellipse cx="248" cy="215" rx="30" ry="26" fill="#7A7268" opacity="0.5"/>
+    <ellipse cx="152" cy="214" rx="14" ry="13" fill="url(#eylk2)"/>
+    <ellipse cx="152" cy="214" rx="9" ry="9" fill="#0E0806"/>
+    <ellipse cx="157" cy="208" rx="4.5" ry="4" fill="white" opacity="0.85"/>
+    <ellipse cx="248" cy="214" rx="14" ry="13" fill="url(#eylk2)"/>
+    <ellipse cx="248" cy="214" rx="9" ry="9" fill="#0E0806"/>
+    <ellipse cx="253" cy="208" rx="4.5" ry="4" fill="white" opacity="0.85"/>
+    <path d="M168 262 Q175 248 200 246 Q225 248 232 262 Q230 284 216 290 Q200 296 184 290 Q170 284 168 262 Z" fill="url(#nslk2)"/>
+    <ellipse cx="187" cy="276" rx="8" ry="6" fill="#0A0402" opacity="0.75"/>
+    <ellipse cx="213" cy="276" rx="8" ry="6" fill="#0A0402" opacity="0.75"/>
+    </g>
+    </svg>
+    <div class="wm wm-light">koda</div>
+  </div>
+</div>
+
+</body>
+</html>

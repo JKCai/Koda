@@ -1,0 +1,43 @@
+name: Weekly Supabase Backup
+
+on:
+  schedule:
+    - cron: '0 3 * * 0'  # Every Sunday at 3 AM UTC
+  workflow_dispatch:        # Manual trigger
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Supabase CLI
+        run: npm install -g supabase
+
+      - name: Create backups directory
+        run: mkdir -p backups
+
+      - name: Dump schema
+        run: |
+          supabase db dump \
+            --db-url "${{ secrets.SUPABASE_DB_URL }}" \
+            -f backups/schema_$(date +%Y%m%d).sql
+
+      - name: Dump data
+        run: |
+          supabase db dump \
+            --db-url "${{ secrets.SUPABASE_DB_URL }}" \
+            --data-only \
+            -f backups/data_$(date +%Y%m%d).sql
+
+      - name: Commit backup
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Automated Supabase backup - $(date +%Y-%m-%d)"
+          file_pattern: 'backups/*.sql'
+
+      - name: Cleanup old backups (keep 52 weeks)
+        run: |
+          cd backups
+          ls -t schema_*.sql 2>/dev/null | tail -n +53 | xargs -r rm
+          ls -t data_*.sql 2>/dev/null | tail -n +53 | xargs -r rm
